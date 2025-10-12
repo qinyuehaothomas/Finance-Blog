@@ -1,0 +1,34 @@
+---
+layout: base
+---
+
+<div class="section-page">
+  <header class="section-header">
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+  </header>
+
+  <div class="posts-grid">
+    {% for post in site.posts %}
+      {% if post.section contains page.section %}
+        <article class="post-card">
+          <img class="post-image" src="{{ post.cover_image | default: '/assets/images/default-cover.png' }}" alt="{{ post.title }}">
+          <div class="post-content">
+            <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+            <p class="subtitle">{{ post.subtitle }}</p>
+            <div class="post-authors">
+              {% for author in post.authors %}
+                <span class="author">{{ author }}</span>
+              {% endfor %}
+            </div>
+            <div class="post-tags">
+              {% for tag in post.tags %}
+                <span class="tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

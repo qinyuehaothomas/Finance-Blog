@@ -2,13 +2,22 @@
 layout: base
 ---
 
+<div class="split">
+
+<p>
+<h1 id="banner">Contact Us</h1>
+</p>
+
+<div >
 <form id="emailForm">
   <input type="text" id="name" placeholder="Your Name" required>
   <input type="email" id="email" placeholder="Your Email" required>
   <textarea id="message" placeholder="Your Message" required></textarea>
   <button type="submit">Send Message</button>
 </form>
+</div>
 
+</div>
 <script>
   document.getElementById('emailForm').addEventListener('submit', function(e) {
     e.preventDefault();
